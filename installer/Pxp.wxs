@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <Package
+        Name="Pxp - XAMPP PHP Version Switcher"
+        Manufacturer="PPhatDEV"
+        Version="$(var.ProductVersion)"
+        UpgradeCode="{3B4F2B7E-3A1C-4B24-9A88-7CF4E7C2C941}"
+        Scope="perMachine">
+        <Icon Id="PxpIcon" SourceFile="assets\pxp.ico" />
+        <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+        <MediaTemplate EmbedCab="yes" />
+
+        <!-- Publisher Information -->
+        <Property Id="ARPPRODUCTICON" Value="PxpIcon" />
+        <Property Id="ARPPUBLISHER" Value="PPhatDEV" />
+        <Property Id="ARPHELPLINK" Value="https://github.com/pphatdev/php-version-switcher" />
+        <Property Id="ARPURLINFOABOUT" Value="https://github.com/pphatdev/php-version-switcher" />
+        <Property Id="ARPCONTACT" Value="PPhatDEV" />
+
+        <StandardDirectory Id="ProgramFilesFolder">
+            <Directory Id="INSTALLFOLDER" Name="Pxp">
+                <Component Id="PxpBatComponent" Guid="*">
+                    <File Id="PxpBat" Source="..\pxp.bat" KeyPath="yes" />
+                    <Environment
+                        Id="PxpPath"
+                        Name="PATH"
+                        Value="[INSTALLFOLDER]"
+                        Action="set"
+                        Part="last"
+                        System="yes"
+                        Permanent="no" />
+                </Component>
+                <Component Id="PxpPs1Component" Guid="*">
+                    <File Id="PxpPs1" Source="..\pxp.ps1" KeyPath="yes" />
+                </Component>
+                <Component Id="ReadmeComponent" Guid="*">
+                    <File Id="Readme" Source="..\README.md" KeyPath="yes" />
+                </Component>
+            </Directory>
+        </StandardDirectory>
+
+        <StandardDirectory Id="ProgramMenuFolder">
+            <Directory Id="ApplicationProgramsFolder" Name="Pxp">
+                <Component Id="StartMenuShortcut" Guid="*">
+                    <Shortcut
+                        Id="PxpShortcut"
+                        Name="Pxp CLI"
+                        Description="Pxp - XAMPP PHP Version Switcher by PPhatDEV"
+                        Target="[INSTALLFOLDER]pxp.bat"
+                        Icon="PxpIcon"
+                        IconIndex="0"
+                        WorkingDirectory="INSTALLFOLDER" />
+                    <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+                    <RegistryValue
+                        Root="HKCU"
+                        Key="Software\pphatdev\Pxp"
+                        Name="installed"
+                        Type="integer"
+                        Value="1"
+                        KeyPath="yes" />
+                </Component>
+            </Directory>
+        </StandardDirectory>
+
+        <Feature Id="MainFeature" Title="Pxp" Level="1">
+            <ComponentRef Id="PxpBatComponent" />
+            <ComponentRef Id="PxpPs1Component" />
+            <ComponentRef Id="ReadmeComponent" />
+            <ComponentRef Id="StartMenuShortcut" />
+        </Feature>
+    </Package>
+</Wix>
